@@ -14,6 +14,14 @@
 
 # Journal articles
 
+- id: kadambi-2026-translational-framework
+  type: journal
+  year: 2026
+  title: A translational framework mapping clinical challenges to technology solutions in outpatient upper limb neurorehabilitation
+  authors: "Kadambi, A., Eftekhar, P., Wang, R. H., Zariffa, J."
+  venue: Journal of NeuroEngineering and Rehabilitation
+  url: https://doi.org/10.1186/s12984-026-02242-w
+
 - id: kadambi-2026-therapist-perspectives
   type: journal
   year: 2026
@@ -102,16 +110,6 @@
   venue: OSA Continuum
   details: 2(9), 2694–2703
   url: https://doi.org/10.1364/OSAC.2.002694
-
-# Preprints
-
-- id: kadambi-2026-translational-framework
-  type: preprint
-  year: 2026
-  title: A translational framework mapping clinical challenges to technology solutions in upper limb neurorehabilitation
-  authors: "Kadambi, A., Eftekhar, P., Wang, R. H., Zariffa, J."
-  venue: Research Square
-  url: https://www.researchsquare.com/article/rs-7852937/latest
 
 # Conference proceedings
 
