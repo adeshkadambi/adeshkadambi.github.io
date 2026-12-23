@@ -207,8 +207,14 @@ img {
   color: var(--fg);
   text-decoration: none;
 }
-.feed-item .title:hover {
-  text-decoration: underline;
+/* Underline drawn as a background so it can grow in; clone keeps it on every line of a wrapped title */
+.feed-item .title span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.feed-item .title:hover span {
+  background-size: 100% 1px;
 }
 .feed-item .description {
   margin: 0.15rem 0 0;
@@ -384,4 +390,87 @@ img {
   flex-wrap: wrap;
   gap: 1rem;
   font-size: 0.9rem;
+}
+
+/* ---------- Motion ----------
+   Everything that moves sits behind prefers-reduced-motion, except the reading-progress bar,
+   which only tracks the reader's own scrolling. */
+
+/* Reading progress (posts) */
+.reading-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 10;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Inline arrows */
+.arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page-to-page: a quick crossfade, with the header held still */
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.18s;
+  }
+  /* Theme toggle: no crossfade, the circle (animated from JS) does the work. The header is
+     folded into the root for this one so the whole page is revealed together. */
+  :root.theme-transition .site-header {
+    view-transition-name: none;
+  }
+  :root.theme-transition::view-transition-old(root),
+  :root.theme-transition::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  /* Hover touches */
+  .site-header nav a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition:
+      background-size 0.25s ease,
+      color 0.2s ease;
+  }
+  .site-header nav a:hover {
+    background-size: 100% 1px;
+  }
+  .feed-item .title span {
+    transition: background-size 0.3s ease;
+  }
+  .arrow {
+    transition: translate 0.2s ease;
+  }
+  a:hover .arrow {
+    translate: 3px 0;
+  }
+  a:hover .arrow.back {
+    translate: -3px 0;
+  }
+  a:hover .arrow.out {
+    translate: 2px -2px;
+  }
 }

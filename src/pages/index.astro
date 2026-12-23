@@ -33,6 +33,6 @@ const posts = (await getPosts()).slice(0, 5)
   <section>
     <h2 class="section-title">Recent</h2>
     {posts.map((post) => <FeedItem post={post} />)}
-    <p class="more"><a href="/posts/">All writing and updates →</a></p>
+    <p class="more"><a href="/posts/">All writing and updates <span class="arrow" aria-hidden="true">→</span></a></p>
   </section>
 </Base>

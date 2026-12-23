@@ -90,7 +90,7 @@ function linkLabel(url: string) {
                         {data.url && (
                           <>
                             {" · "}
-                            <a href={data.url}>{linkLabel(data.url)} ↗</a>
+                            <a href={data.url}>{linkLabel(data.url)} <span class="arrow out" aria-hidden="true">↗</span></a>
                           </>
                         )}
                       </div>
